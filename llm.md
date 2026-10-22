@@ -74,6 +74,8 @@ console.log(data); // [{ Name: "Ada" }]
 
 > **downloadFile**(`url`, `filePath`): `Promise`\<`void`\>
 
+Defined in: [downloadFile.ts:30](https://github.com/nshiab/journalism-web-scraping/blob/v2.0.10/src/web-scraping/downloadFile.ts#L30)
+
 Downloads a file from a given URL and saves it to a specified local path. This function is useful for programmatically fetching resources from the web, such as datasets, images, or documents.
 
 The function uses streams for efficient handling of potentially large files, ensuring that the entire file does not need to be loaded into memory at once.
@@ -115,6 +117,8 @@ console.log("Image downloaded successfully!");
 ### getHtmlTable()
 
 > **getHtmlTable**(`urlOrHtml`, `options?`): `Promise`\<`Record`\<`string`, `string`\>[]\>
+
+Defined in: [getHtmlTable.ts:43](https://github.com/nshiab/journalism-web-scraping/blob/v2.0.10/src/web-scraping/getHtmlTable.ts#L43)
 
 Extracts tabular data from an HTML table from a given URL or an HTML string and returns it as an array of objects. This function is particularly useful for scraping structured data from web pages.
 
@@ -180,6 +184,8 @@ console.log(dataFromHtml);
 ### getStatCanTable()
 
 > **getStatCanTable**(`pid`, `options?`): `Promise`\<`string` \| `Record`\<`string`, `string`\>[]\>
+
+Defined in: [getStatCanTable.ts:43](https://github.com/nshiab/journalism-web-scraping/blob/v2.0.10/src/web-scraping/getStatCanTable.ts#L43)
 
 Retrieves tabular data from Statistics Canada's website using a provided Product ID (PID). This function automates the process of fetching, unzipping, and parsing the CSV data directly from StatCan's API, making it easy to integrate official Canadian statistics into applications or analyses.
 
