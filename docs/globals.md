@@ -1,8 +1,8 @@
-[**Journalism Web Scraping v2.0.11**](index.md)
+[**Journalism Web Scraping v2.0.12**](index.md)
 
 ***
 
-# Journalism Web Scraping v2.0.11
+# Journalism Web Scraping v2.0.12
 
 Download files and extract tables from the web.
 

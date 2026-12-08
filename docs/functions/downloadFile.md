@@ -1,4 +1,4 @@
-[**Journalism Web Scraping v2.0.11**](../index.md)
+[**Journalism Web Scraping v2.0.12**](../index.md)
 
 ***
 
@@ -8,7 +8,7 @@
 
 > **downloadFile**(`url`, `filePath`): `Promise`\<`void`\>
 
-Defined in: [downloadFile.ts:30](https://github.com/nshiab/journalism-web-scraping/blob/v2.0.11/src/web-scraping/downloadFile.ts#L30)
+Defined in: [downloadFile.ts:30](https://github.com/nshiab/journalism-web-scraping/blob/v2.0.12/src/web-scraping/downloadFile.ts#L30)
 
 Downloads a file from a given URL and saves it to a specified local path. This function is useful for programmatically fetching resources from the web, such as datasets, images, or documents.
 
