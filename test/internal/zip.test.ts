@@ -7,7 +7,9 @@ test("extractZipEntry extracts deflated and stored entries", () => {
 
   for (const compressionMethod of [0, 8]) {
     const archive = createZip("data.csv", content, compressionMethod);
-    expect(extractZipEntry(archive, "data.csv")).toEqual(content);
+    const result = extractZipEntry(archive, "data.csv");
+    expect.assert(result instanceof Uint8Array);
+    expect(Buffer.compare(result, content)).toBe(0);
   }
 });
 
@@ -22,6 +24,20 @@ test("extractZipEntry rejects corrupted entry data", () => {
 
   expect(() => extractZipEntry(archive, "data.csv")).toThrowError(
     new Error("ZIP entry data.csv failed its CRC check."),
+  );
+});
+
+test.each([
+  { offset: 16, message: "failed its CRC check" },
+  { offset: 24, message: "has an invalid size" },
+])("rejects a deflated entry that $message", ({ offset, message }) => {
+  const archive = createZip("data.csv", new Uint8Array([1, 2, 3]), 8);
+  const view = new DataView(archive.buffer);
+  const centralOffset = view.getUint32(archive.length - 22 + 16, true);
+  archive[centralOffset + offset] ^= 1;
+
+  expect(() => extractZipEntry(archive, "data.csv")).toThrowError(
+    new Error(`ZIP entry data.csv ${message}.`),
   );
 });
 
