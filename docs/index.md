@@ -1,4 +1,4 @@
-**Journalism Web Scraping v2.0.12**
+**Journalism Web Scraping v2.0.13**
 
 ***
 
