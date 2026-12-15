@@ -1,10 +1,9 @@
-import { inflateRawSync } from "node:zlib";
+import { crc32, inflateRawSync } from "node:zlib";
 
 const END_OF_CENTRAL_DIRECTORY = 0x06054b50;
 const CENTRAL_DIRECTORY_ENTRY = 0x02014b50;
 const LOCAL_FILE_HEADER = 0x04034b50;
 const MAX_COMMENT_LENGTH = 0xffff;
-const CRC_TABLE = createCrcTable();
 
 /** Extract one entry from a non-ZIP64, single-disk ZIP archive. */
 export function extractZipEntry(archive: Uint8Array, wantedName: string): Uint8Array | undefined {
@@ -104,7 +103,7 @@ function extractEntryData(
 
   if (compressionMethod === 0) return compressed.slice();
   if (compressionMethod === 8) {
-    return new Uint8Array(inflateRawSync(compressed));
+    return inflateRawSync(compressed);
   }
   throw new Error(`ZIP entry ${name} uses unsupported compression method ${compressionMethod}.`);
 }
@@ -158,22 +157,4 @@ function readUint16(view: DataView, offset: number): number {
 function readUint32(view: DataView, offset: number): number {
   if (offset < 0 || offset + 4 > view.byteLength) return -1;
   return view.getUint32(offset, true);
-}
-
-function crc32(data: Uint8Array): number {
-  let crc = 0xffffffff;
-  for (const byte of data) {
-    crc = CRC_TABLE[(crc ^ byte) & 0xff] ^ (crc >>> 8);
-  }
-  return (crc ^ 0xffffffff) >>> 0;
-}
-
-function createCrcTable(): Uint32Array {
-  return Uint32Array.from({ length: 256 }, (_, index) => {
-    let value = index;
-    for (let bit = 0; bit < 8; bit++) {
-      value = (value >>> 1) ^ (0xedb88320 & -(value & 1));
-    }
-    return value >>> 0;
-  });
 }
